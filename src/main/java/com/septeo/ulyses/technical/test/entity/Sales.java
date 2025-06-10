@@ -25,9 +25,12 @@ public class Sales {
     @JoinColumn(name = "brand_id", nullable = false)
     private Brand brand;
 
+   
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "vehicle_id", nullable = false)
     private Vehicle vehicle;
+  
+    
 
     @Column(nullable = false)
     private LocalDate saleDate;

@@ -20,6 +20,13 @@ INSERT INTO vehicles (model, model_year, color, brand_id) VALUES ('Tiguan', '202
 
 -- Insert Sales for Renault vehicles (50 sales per vehicle, lower price range)
 -- Renault Clio (Vehicle ID: 1)
+
+/*
+ * This code is commented out to test the delete method.
+ */
+ 
+/*
+
 INSERT INTO sales (brand_id, vehicle_id, sale_date, price) VALUES (1, 1, '2025-01-01', 14850.75);
 INSERT INTO sales (brand_id, vehicle_id, sale_date, price) VALUES (1, 1, '2025-01-01', 15125.50);
 INSERT INTO sales (brand_id, vehicle_id, sale_date, price) VALUES (1, 1, '2025-01-02', 14975.25);
@@ -69,7 +76,7 @@ INSERT INTO sales (brand_id, vehicle_id, sale_date, price) VALUES (1, 1, '2025-0
 INSERT INTO sales (brand_id, vehicle_id, sale_date, price) VALUES (1, 1, '2025-01-02', 15650.80);
 INSERT INTO sales (brand_id, vehicle_id, sale_date, price) VALUES (1, 1, '2025-01-03', 14325.45);
 INSERT INTO sales (brand_id, vehicle_id, sale_date, price) VALUES (1, 1, '2025-01-04', 15875.30);
-
+*/
 -- Renault Megane (Vehicle ID: 2)
 INSERT INTO sales (brand_id, vehicle_id, sale_date, price) VALUES (1, 2, '2025-01-01', 15850.75);
 INSERT INTO sales (brand_id, vehicle_id, sale_date, price) VALUES (1, 2, '2025-01-01', 16125.50);
