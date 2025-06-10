@@ -28,5 +28,10 @@ public interface SalesRepository {
      * @return an Optional containing the sale if found, or empty if not found
      */
     Optional<Sales> findById(Long id);
+    
+    
+    List<Sales> findByBrandId(Long brandId);
+    List<Sales> findByVehicleId(Long vehicleId);
+    List<Sales> findSalesPaginated(int page, int size);
 
 }

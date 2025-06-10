@@ -7,6 +7,8 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.NoResultException;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.Query;
+import jakarta.persistence.TypedQuery;
+
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
@@ -42,4 +44,33 @@ public class SalesRepositoryImpl implements SalesRepository {
             return Optional.empty();
         }
     }
+    
+    
+    
+    @Override
+    public List<Sales> findByBrandId(Long brandId) {
+        String jpql = "SELECT s FROM Sales s WHERE s.brand.id = :brandId";
+        return entityManager.createQuery(jpql, Sales.class)
+                .setParameter("brandId", brandId)
+                .getResultList();
+    }
+
+    @Override
+    public List<Sales> findByVehicleId(Long vehicleId) {
+        String jpql = "SELECT s FROM Sales s WHERE s.vehicle.id = :vehicleId";
+        return entityManager.createQuery(jpql, Sales.class)
+                .setParameter("vehicleId", vehicleId)
+                .getResultList();
+    }
+    
+    
+    @Override
+    public List<Sales> findSalesPaginated(int page, int size) {
+        String jpql = "SELECT s FROM Sales s ORDER BY s.saleDate DESC";
+        TypedQuery<Sales> query = entityManager.createQuery(jpql, Sales.class);
+        query.setFirstResult(page * size);
+        query.setMaxResults(size);
+        return query.getResultList();
+    }
+    
 }
