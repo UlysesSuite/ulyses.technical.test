@@ -1,15 +1,13 @@
 package com.septeo.ulyses.technical.test.repository;
 
-import com.septeo.ulyses.technical.test.entity.Brand;
 import com.septeo.ulyses.technical.test.entity.Sales;
-import com.septeo.ulyses.technical.test.entity.Vehicle;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.NoResultException;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.Query;
 import org.springframework.stereotype.Repository;
 
-import java.time.LocalDate;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
@@ -42,4 +40,35 @@ public class SalesRepositoryImpl implements SalesRepository {
             return Optional.empty();
         }
     }
+
+    @Override
+    public List<Sales> findPaginated(int page, int size) {
+        String stringQuery = "SELECT s FROM Sales s ORDER BY s.id";
+        Query query = entityManager.createQuery(stringQuery);
+        query.setFirstResult(page * size);
+        query.setMaxResults(size);
+        return query.getResultList();
+    }
+
+    @Override
+    public Optional<List<Sales>> findByBrandId(Long brandId) {
+        String stringQuery = "SELECT s FROM Sales s WHERE s.brand.id = :brandId";
+        Query query = entityManager.createQuery(stringQuery);
+        query.setParameter("brandId", brandId);
+
+        List<Sales> results = query.getResultList();
+        return results.isEmpty() ? Optional.empty() : Optional.of(results);
+    }
+
+    @Override
+    public Optional<List<Sales>> findByVehicleId(Long vehicleId) {
+        String stringQuery = "SELECT s FROM Sales s WHERE s.vehicle.id = :vehicleId";
+        Query query = entityManager.createQuery(stringQuery);
+        query.setParameter("vehicleId", vehicleId);
+
+        List<Sales> results = query.getResultList();
+        return results.isEmpty() ? Optional.empty() : Optional.of(results);
+    }
+
+
 }

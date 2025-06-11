@@ -1,6 +1,7 @@
 package com.septeo.ulyses.technical.test.controller;
 
 import com.septeo.ulyses.technical.test.entity.Brand;
+import com.septeo.ulyses.technical.test.service.BrandCache;
 import com.septeo.ulyses.technical.test.service.BrandService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -18,10 +19,13 @@ public class BrandController {
 
     @Autowired
     private BrandService brandService;
+    @Autowired
+    private BrandCache brandCache;
 
     @GetMapping
     public ResponseEntity<List<Brand>> getAllBrands() {
-        return ResponseEntity.ok(brandService.getAllBrands());
+        List<Brand> brands = brandCache.getBrands();
+        return ResponseEntity.ok(brands);
     }
 
     @GetMapping("/{id}")

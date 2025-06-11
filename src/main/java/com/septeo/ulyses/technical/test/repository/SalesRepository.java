@@ -3,6 +3,7 @@ package com.septeo.ulyses.technical.test.repository;
 import com.septeo.ulyses.technical.test.entity.Brand;
 import com.septeo.ulyses.technical.test.entity.Sales;
 import com.septeo.ulyses.technical.test.entity.Vehicle;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
@@ -13,7 +14,7 @@ import java.util.Optional;
  * Repository interface for Sales entity.
  */
 @Repository
-public interface SalesRepository {
+public interface SalesRepository{
     /**
      * Find all sales.
      *
@@ -28,5 +29,8 @@ public interface SalesRepository {
      * @return an Optional containing the sale if found, or empty if not found
      */
     Optional<Sales> findById(Long id);
+    List<Sales> findPaginated(int page, int size);
+    Optional<List<Sales>> findByBrandId(Long brandId);
+    Optional<List<Sales>> findByVehicleId(Long vehicleId);
 
 }
