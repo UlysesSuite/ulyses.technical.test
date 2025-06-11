@@ -36,4 +36,19 @@ public class SalesServiceImpl implements SalesService {
         return salesRepository.findById(id);
     }
 
+    @Override
+    public List<Sales> getSalesByPage(int page, int size) {
+        return salesRepository.findPaginated(page, size);
+    }
+
+    @Override
+    public Optional<List<Sales>> getSalesByBrandId(Long brandId) {
+        return salesRepository.findByBrandId(brandId);
+    }
+
+    @Override
+    public Optional<List<Sales>> getSalesByVehicleId(Long vehicleId) {
+        return salesRepository.findByVehicleId(vehicleId);
+    }
+
 }

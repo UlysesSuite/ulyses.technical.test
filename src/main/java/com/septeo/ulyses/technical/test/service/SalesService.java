@@ -27,5 +27,8 @@ public interface SalesService {
      * @return an Optional containing the sales if found, or empty if not found
      */
     Optional<Sales> getSalesById(Long id);
+    List<Sales> getSalesByPage(int page, int size);
+    Optional<List<Sales>> getSalesByBrandId(Long brandId);
+    Optional<List<Sales>> getSalesByVehicleId(Long vehicleId);
 
 }
