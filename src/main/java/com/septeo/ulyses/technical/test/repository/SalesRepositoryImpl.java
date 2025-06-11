@@ -1,15 +1,12 @@
 package com.septeo.ulyses.technical.test.repository;
 
-import com.septeo.ulyses.technical.test.entity.Brand;
 import com.septeo.ulyses.technical.test.entity.Sales;
-import com.septeo.ulyses.technical.test.entity.Vehicle;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.NoResultException;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.Query;
 import org.springframework.stereotype.Repository;
 
-import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -22,6 +19,7 @@ public class SalesRepositoryImpl implements SalesRepository {
 
     @PersistenceContext
     private EntityManager entityManager;
+
 
     @Override
     public List<Sales> findAll() {
@@ -42,4 +40,66 @@ public class SalesRepositoryImpl implements SalesRepository {
             return Optional.empty();
         }
     }
+
+    @Override
+    public List<Sales> findByBrandId(Long brandId) {
+        String stringQuery = "SELECT s FROM Sales s WHERE s.brand.id = :brandId";
+        Query query = entityManager.createQuery(stringQuery);
+        query.setParameter("brandId", brandId);
+        return query.getResultList();
+    }
+
+    @Override
+    public List<Sales> findByVehicleId(Long vehicleId) {
+        String stringQuery = "SELECT s FROM Sales s WHERE s.vehicle.id = :vehicleId";
+        Query query = entityManager.createQuery(stringQuery);
+        query.setParameter("vehicleId", vehicleId);
+        return query.getResultList();
+    }
+
+    @Override
+    public List<Sales> findAllPaginated(int page, int size) {
+        String stringQuery = "SELECT s FROM Sales s";
+        Query query = entityManager.createQuery(stringQuery);
+        query.setFirstResult(page * size);
+        query.setMaxResults(size);
+        return query.getResultList();
+    }
+
+    @Override
+    public List<Sales> findByBrandIdPaginated(Long brandId, int page, int size) {
+        String stringQuery = "SELECT s FROM Sales s WHERE s.brand.id = :brandId";
+        Query query = entityManager.createQuery(stringQuery);
+        query.setParameter("brandId", brandId);
+        query.setFirstResult(page * size);
+        query.setMaxResults(size);
+        return query.getResultList();
+    }
+
+    @Override
+    public long countByBrandId(Long brandId) {
+        String stringQuery = "SELECT COUNT(s) FROM Sales s WHERE s.brand.id = :brandId";
+        Query query = entityManager.createQuery(stringQuery);
+        query.setParameter("brandId", brandId);
+        return (long) query.getSingleResult();
+    }
+
+    @Override
+    public List<Sales> findByVehicleIdPaginated(Long vehicleId, int page, int size) {
+        String stringQuery = "SELECT s FROM Sales s WHERE s.vehicle.id = :vehicleId";
+        Query query = entityManager.createQuery(stringQuery);
+        query.setParameter("vehicleId", vehicleId);
+        query.setFirstResult(page * size);
+        query.setMaxResults(size);
+        return query.getResultList();
+    }
+
+    @Override
+    public long countByVehicleId(Long vehicleId) {
+        String stringQuery = "SELECT COUNT(s) FROM Sales s WHERE s.vehicle.id = :vehicleId";
+        Query query = entityManager.createQuery(stringQuery);
+        query.setParameter("vehicleId", vehicleId);
+        return (long) query.getSingleResult();
+    }
+
 }

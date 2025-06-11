@@ -58,4 +58,5 @@ This repository contains a Spring Boot application with the following structure:
 - **Do not use any external libraries** — all code must be implemented by you.
 - If there’s something you’re not sure how to do, don’t worry — just give it your best effort.
 - We will carefully review your code and provide feedback as soon as possible.
- 
+
+
