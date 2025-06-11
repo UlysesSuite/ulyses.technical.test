@@ -1,0 +1,30 @@
+REQUEST: [2025-06-11 15:39:39.885] GET /api/sales/vehicles/bestSelling started
+RESPONSE: [2025-06-11 15:39:40.213] GET /api/sales/vehicles/bestSelling completed - Status: 400 - Processing Time: 328 ms
+REQUEST: [2025-06-11 15:39:43.785] GET /api/sales/vehicles/bestSelling started
+RESPONSE: [2025-06-11 15:39:43.832] GET /api/sales/vehicles/bestSelling completed - Status: 200 - Processing Time: 47 ms
+REQUEST: [2025-06-11 15:41:05.460] GET /api/sales/vehicles/bestSelling started
+RESPONSE: [2025-06-11 15:41:05.494] GET /api/sales/vehicles/bestSelling completed - Status: 200 - Processing Time: 34 ms
+REQUEST: [2025-06-11 15:41:08.240] GET /api/sales/vehicles/bestSelling started
+RESPONSE: [2025-06-11 15:41:08.282] GET /api/sales/vehicles/bestSelling completed - Status: 200 - Processing Time: 43 ms
+REQUEST: [2025-06-11 15:41:10.285] GET /api/sales/vehicles/bestSelling started
+RESPONSE: [2025-06-11 15:41:10.305] GET /api/sales/vehicles/bestSelling completed - Status: 200 - Processing Time: 20 ms
+REQUEST: [2025-06-11 15:41:12.632] GET /api/sales/vehicles/bestSelling started
+RESPONSE: [2025-06-11 15:41:12.645] GET /api/sales/vehicles/bestSelling completed - Status: 200 - Processing Time: 13 ms
+REQUEST: [2025-06-11 15:41:18.708] GET /api/sales/brands/1 started
+RESPONSE: [2025-06-11 15:41:18.857] GET /api/sales/brands/1 completed - Status: 200 - Processing Time: 149 ms
+REQUEST: [2025-06-11 15:50:22.031] GET /api/sales/brands/1 started
+RESPONSE: [2025-06-11 15:50:22.372] GET /api/sales/brands/1 completed - Status: 200 - Processing Time: 341 ms
+REQUEST: [2025-06-11 16:06:07.443] GET /api/sales/vehicles/bestSelling started
+RESPONSE: [2025-06-11 16:06:07.792] GET /api/sales/vehicles/bestSelling completed - Status: 200 - Processing Time: 349 ms
+REQUEST: [2025-06-11 16:06:15.698] GET /api/sales/vehicles/bestSelling started
+RESPONSE: [2025-06-11 16:06:15.746] GET /api/sales/vehicles/bestSelling completed - Status: 200 - Processing Time: 48 ms
+REQUEST: [2025-06-11 16:06:19.124] GET /api/sales/vehicles/bestSelling started
+RESPONSE: [2025-06-11 16:06:19.152] GET /api/sales/vehicles/bestSelling completed - Status: 200 - Processing Time: 28 ms
+REQUEST: [2025-06-11 16:14:03.037] GET /api/sales/vehicles/bestSelling started
+RESPONSE: [2025-06-11 16:14:03.410] GET /api/sales/vehicles/bestSelling completed - Status: 200 - Processing Time: 373 ms
+REQUEST: [2025-06-11 16:14:06.968] GET /api/sales/vehicles/bestSelling started
+RESPONSE: [2025-06-11 16:14:06.992] GET /api/sales/vehicles/bestSelling completed - Status: 200 - Processing Time: 24 ms
+REQUEST: [2025-06-11 16:21:01.047] GET /api/sales/vehicles/bestSelling started
+RESPONSE: [2025-06-11 16:21:01.370] GET /api/sales/vehicles/bestSelling completed - Status: 200 - Processing Time: 323 ms
+REQUEST: [2025-06-11 16:21:13.118] GET /api/sales/brands/1 started
+RESPONSE: [2025-06-11 16:21:13.232] GET /api/sales/brands/1 completed - Status: 200 - Processing Time: 114 ms
