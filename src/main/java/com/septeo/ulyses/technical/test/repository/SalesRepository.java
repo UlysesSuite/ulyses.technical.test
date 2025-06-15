@@ -29,4 +29,13 @@ public interface SalesRepository {
      */
     Optional<Sales> findById(Long id);
 
+    List<Sales> getSalesByBrandId(Long brandId);
+
+    List<Sales> getSalesByVehicleId(Long vehicleId);
+
+    List<Sales> getSalesByPageNumber(int pageNumber);
+
+    List<Integer> findSalesCountsPerVehicle();
+    List<Vehicle> findFiveTopSoldVehicles(int countForToppingSelect);
+
 }
