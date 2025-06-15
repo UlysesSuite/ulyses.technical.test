@@ -1,6 +1,5 @@
 package com.septeo.ulyses.technical.test.service;
 
-import com.septeo.ulyses.technical.test.entity.Brand;
 import com.septeo.ulyses.technical.test.entity.Sales;
 import com.septeo.ulyses.technical.test.entity.Vehicle;
 
@@ -27,5 +26,14 @@ public interface SalesService {
      * @return an Optional containing the sales if found, or empty if not found
      */
     Optional<Sales> getSalesById(Long id);
+
+    List<Sales> getSalesByBrandId(Long brandId);
+
+    List<Sales> getSalesByVehicleId(Long vehicleId);
+
+    List<Sales> getSalesByPageNumber(int pageNumber);
+
+    List<Vehicle> getFiveTopBestSellingVehicles(LocalDate startDate, LocalDate endDate);
+
 
 }
