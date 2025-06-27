@@ -1,5 +1,6 @@
 package com.septeo.ulyses.technical.test.service;
 
+import com.septeo.ulyses.technical.test.cache.BrandCache;
 import com.septeo.ulyses.technical.test.entity.Brand;
 import com.septeo.ulyses.technical.test.repository.BrandRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,13 +20,15 @@ public class BrandServiceImpl implements BrandService {
 
     @Autowired
     private BrandRepository brandRepository;
+    @Autowired
+    private BrandCache brandCache;
 
     /**
      * {@inheritDoc}
      */
     @Override
     public List<Brand> getAllBrands() {
-        return brandRepository.findAll();
+        return brandCache.getOrLoadAllBrands(() -> brandRepository.findAll());
     }
 
     /**
@@ -33,7 +36,7 @@ public class BrandServiceImpl implements BrandService {
      */
     @Override
     public Optional<Brand> getBrandById(Long id) {
-        return brandRepository.findById(id);
+        return brandCache.getOrLoadBrandById(id, () -> brandRepository.findById(id));
     }
 
     /**

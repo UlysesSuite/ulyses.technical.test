@@ -1,13 +1,12 @@
 package com.septeo.ulyses.technical.test.controller;
 
+import com.septeo.ulyses.technical.test.dto.VehicleSalesDto;
 import com.septeo.ulyses.technical.test.entity.Sales;
 import com.septeo.ulyses.technical.test.service.SalesService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -19,9 +18,12 @@ public class SalesController {
     private SalesService salesService;
 
     @GetMapping
-    public ResponseEntity<List<Sales>> getAllSales() {
-        return ResponseEntity.ok(salesService.getAllSales());
+    public ResponseEntity<Page<Sales>> getAllSales(
+            @RequestParam(defaultValue = "0") int page) {
+        Page<Sales> salesPage = salesService.getAllSalesPaged(page);
+        return ResponseEntity.ok(salesPage);
     }
+
 
     @GetMapping("/{id}")
     public ResponseEntity<Sales> getSalesById(@PathVariable Long id) {
@@ -30,6 +32,22 @@ public class SalesController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    // TODO: implement here your endpoints
+    @GetMapping("/brands/{brandId}")
+    public ResponseEntity<List<Sales>> getSalesByBrand(@PathVariable Long brandId) {
+        return ResponseEntity.ok(salesService.getSalesByBrandId(brandId));
+    }
+
+    @GetMapping("/vehicles/{vehicleId}")
+    public ResponseEntity<List<Sales>> getSalesByVehicle(@PathVariable Long vehicleId) {
+        return ResponseEntity.ok(salesService.getSalesByVehicleId(vehicleId));
+    }
+
+    @GetMapping("/vehicles/bestSelling")
+    public ResponseEntity<List<VehicleSalesDto>> getBestSellingVehicles(
+            @RequestParam(required = false) String startDate,
+            @RequestParam(required = false) String endDate) {
+        List<VehicleSalesDto> result = salesService.getTop5BestSellingVehicles(startDate, endDate);
+        return ResponseEntity.ok(result);
+    }
 
 }
