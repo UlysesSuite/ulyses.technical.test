@@ -1,11 +1,8 @@
 package com.septeo.ulyses.technical.test.repository;
 
-import com.septeo.ulyses.technical.test.entity.Brand;
 import com.septeo.ulyses.technical.test.entity.Sales;
-import com.septeo.ulyses.technical.test.entity.Vehicle;
 import org.springframework.stereotype.Repository;
 
-import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -29,4 +26,7 @@ public interface SalesRepository {
      */
     Optional<Sales> findById(Long id);
 
+    List<Sales> findByBrandId(Long brandId);
+
+    List<Sales> findByVehicleId(Long vehicleId);
 }
