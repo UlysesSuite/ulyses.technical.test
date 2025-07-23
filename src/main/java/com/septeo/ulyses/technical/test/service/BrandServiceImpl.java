@@ -2,6 +2,7 @@ package com.septeo.ulyses.technical.test.service;
 
 import com.septeo.ulyses.technical.test.entity.Brand;
 import com.septeo.ulyses.technical.test.repository.BrandRepository;
+import com.septeo.ulyses.technical.test.utils.SimpleCache;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,12 +21,16 @@ public class BrandServiceImpl implements BrandService {
     @Autowired
     private BrandRepository brandRepository;
 
+    private final SimpleCache<List<Brand>> allBrandsCache = new SimpleCache<>(15 * 60 * 1000);
+    private final SimpleCache<Brand> singleBrandCache =     new SimpleCache<>(15 * 60 * 1000);
+
     /**
      * {@inheritDoc}
      */
     @Override
     public List<Brand> getAllBrands() {
-        return brandRepository.findAll();
+
+        return allBrandsCache.getOrCompute("all", () -> brandRepository.findAll());
     }
 
     /**
@@ -33,7 +38,8 @@ public class BrandServiceImpl implements BrandService {
      */
     @Override
     public Optional<Brand> getBrandById(Long id) {
-        return brandRepository.findById(id);
+        Brand brand = singleBrandCache.getOrCompute("brand_" + id, () -> brandRepository.findById(id).orElse(null));
+        return Optional.ofNullable(brand);
     }
 
     /**
@@ -41,7 +47,10 @@ public class BrandServiceImpl implements BrandService {
      */
     @Override
     public Brand saveBrand(Brand brand) {
-        return brandRepository.save(brand);
+        Brand saved = brandRepository.save(brand);
+        allBrandsCache.clear();
+        singleBrandCache.evict("brand_" + saved.getId());
+        return saved;
     }
 
     /**
@@ -50,5 +59,7 @@ public class BrandServiceImpl implements BrandService {
     @Override
     public void deleteBrand(Long id) {
         brandRepository.deleteById(id);
+        allBrandsCache.clear();
+        singleBrandCache.evict("brand_" + id);
     }
 }

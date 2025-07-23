@@ -3,6 +3,8 @@ package com.septeo.ulyses.technical.test.repository;
 import com.septeo.ulyses.technical.test.entity.Brand;
 import com.septeo.ulyses.technical.test.entity.Sales;
 import com.septeo.ulyses.technical.test.entity.Vehicle;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
@@ -21,6 +23,8 @@ public interface SalesRepository {
      */
     List<Sales> findAll();
 
+    Page<Sales> findAll(Pageable pageable);
+
     /**
      * Find a sale by its ID.
      *
@@ -28,5 +32,18 @@ public interface SalesRepository {
      * @return an Optional containing the sale if found, or empty if not found
      */
     Optional<Sales> findById(Long id);
-
+    /**
+     * Find sales by brand ID.
+     *
+     * @param brandId the ID of the brand to find sales for
+     * @return a list of sales associated with the specified brand
+     */
+    List<Sales> findByBrandId(Long brandId);
+    /**
+     * Find sales by vehicle ID.
+     *
+     * @param vehicleId the ID of the vehicle to find sales for
+     * @return a list of sales associated with the specified vehicle
+     */
+    List<Sales> findByVehicleId(Long vehicleId);
 }
