@@ -7,6 +7,10 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.NoResultException;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.Query;
+import jakarta.persistence.TypedQuery;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
@@ -31,6 +35,24 @@ public class SalesRepositoryImpl implements SalesRepository {
     }
 
     @Override
+    public Page<Sales> findAll(Pageable pageable) {
+
+        String jpql = "SELECT s FROM Sales s";
+        TypedQuery<Sales> query = entityManager.createQuery(jpql, Sales.class);
+
+        query.setFirstResult((int) pageable.getOffset());
+        query.setMaxResults(pageable.getPageSize());
+
+        List<Sales> salesList = query.getResultList();
+
+        String countJpql = "SELECT COUNT(s) FROM Sales s";
+        TypedQuery<Long> countQuery = entityManager.createQuery(countJpql, Long.class);
+        Long total = countQuery.getSingleResult();
+
+        return new PageImpl<>(salesList, pageable, total);
+    }
+
+    @Override
     public Optional<Sales> findById(Long id) {
         String stringQuery = "SELECT s FROM Sales s WHERE s.id = :id";
         Query query = entityManager.createQuery(stringQuery);
@@ -41,5 +63,23 @@ public class SalesRepositoryImpl implements SalesRepository {
         } catch (NoResultException e) {
             return Optional.empty();
         }
+    }
+
+    @Override
+    public List<Sales> findByBrandId(Long brandId) {
+        String stringQuery = "SELECT s FROM Sales s WHERE s.brand.id = :brandId";
+        Query query = entityManager.createQuery(stringQuery);
+        query.setParameter("brandId", brandId);
+
+        return query.getResultList();
+    }
+
+    @Override
+    public List<Sales> findByVehicleId(Long vehicleId) {
+        String stringQuery = "SELECT s FROM Sales s WHERE s.vehicle.id = :vehicleId";
+        Query query = entityManager.createQuery(stringQuery);
+        query.setParameter("vehicleId", vehicleId);
+
+        return query.getResultList();
     }
 }
