@@ -2,6 +2,8 @@ package com.septeo.ulyses.technical.test.controller;
 
 import com.septeo.ulyses.technical.test.entity.Sales;
 import com.septeo.ulyses.technical.test.service.SalesService;
+import com.septeo.ulyses.technical.test.service.VehicleService;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,6 +33,9 @@ class SalesControllerTest {
 
     @MockitoBean
     private SalesService salesService;
+
+    @MockitoBean
+    private VehicleService vehicleService;
 
     private Sales testSale;
 
