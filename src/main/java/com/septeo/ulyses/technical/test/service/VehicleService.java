@@ -3,6 +3,7 @@ package com.septeo.ulyses.technical.test.service;
 import com.septeo.ulyses.technical.test.entity.Brand;
 import com.septeo.ulyses.technical.test.entity.Vehicle;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -40,4 +41,13 @@ public interface VehicleService {
      * @param id the ID of the vehicle to delete
      */
     void deleteVehicle(Long id);
+
+    /**
+     * Find the 5 best selling vehicles
+     *
+     * @param start optional, from which date should the search begin
+     * @param end optional, at which date should the search end
+     * @return A list of at most 5 vehicles ordered by sales count, empty list if none are found
+     */
+    List<Vehicle> findBestSellingVehicles(Optional<LocalDate> start, Optional<LocalDate> end);
 }

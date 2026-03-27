@@ -8,6 +8,9 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
 /**
  * Service interface for Sales operations.
  */
@@ -16,9 +19,10 @@ public interface SalesService {
     /**
      * Get all sales.
      *
-     * @return a list of all sales
+     * @param pageable desired page configuration
+     * @return a paged list of sales
      */
-    List<Sales> getAllSales();
+    Page<Sales> getAllSales(Pageable pageable);
 
     /**
      * Get a sales by its ID.
@@ -27,5 +31,21 @@ public interface SalesService {
      * @return an Optional containing the sales if found, or empty if not found
      */
     Optional<Sales> getSalesById(Long id);
+
+    /**
+     * Get all sales from a specific brand.
+     *
+     * @param id the ID of the brand
+     * @return a list of sales, empty if not found
+     */
+    List<Sales> getSalesByBrandId(Long id);
+
+    /**
+     * Get all sales from a specific vehicle.
+     *
+     * @param id the ID of the vehicle
+     * @return a list of sales, empty if not found
+     */
+    List<Sales> getSalesByVehicleId(Long id);
 
 }

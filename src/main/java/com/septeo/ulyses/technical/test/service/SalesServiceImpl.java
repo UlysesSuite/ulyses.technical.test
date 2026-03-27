@@ -3,6 +3,8 @@ package com.septeo.ulyses.technical.test.service;
 import com.septeo.ulyses.technical.test.entity.Sales;
 import com.septeo.ulyses.technical.test.repository.SalesRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,8 +26,8 @@ public class SalesServiceImpl implements SalesService {
      * {@inheritDoc}
      */
     @Override
-    public List<Sales> getAllSales() {
-        return salesRepository.findAll();
+    public Page<Sales> getAllSales(Pageable pageable) {
+        return salesRepository.findAll(pageable);
     }
 
     /**
@@ -36,4 +38,19 @@ public class SalesServiceImpl implements SalesService {
         return salesRepository.findById(id);
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public List<Sales> getSalesByBrandId(Long id) {
+        return salesRepository.findByVehicleId(id);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public List<Sales> getSalesByVehicleId(Long id) {
+        return salesRepository.findByVehicleId(id);
+    }
 }
