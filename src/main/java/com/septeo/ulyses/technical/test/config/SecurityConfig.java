@@ -1,5 +1,6 @@
 package com.septeo.ulyses.technical.test.config;
 
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
@@ -33,6 +34,15 @@ public class SecurityConfig {
             )
             .httpBasic(Customizer.withDefaults())
             .build();
+    }
+
+    @Bean
+    public FilterRegistrationBean<RequestLoggingFilter> loggingFilter() {
+        FilterRegistrationBean<RequestLoggingFilter> registrationBean = new FilterRegistrationBean<>();
+        registrationBean.setFilter(new RequestLoggingFilter());
+        registrationBean.addUrlPatterns("/*");
+        registrationBean.setOrder(1); // First filter in chain to log everything before other filters
+        return registrationBean;
     }
 
     @Bean
