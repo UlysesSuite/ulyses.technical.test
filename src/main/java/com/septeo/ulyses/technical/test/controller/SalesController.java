@@ -3,6 +3,9 @@ package com.septeo.ulyses.technical.test.controller;
 import com.septeo.ulyses.technical.test.entity.Sales;
 import com.septeo.ulyses.technical.test.service.SalesService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -19,8 +22,8 @@ public class SalesController {
     private SalesService salesService;
 
     @GetMapping
-    public ResponseEntity<List<Sales>> getAllSales() {
-        return ResponseEntity.ok(salesService.getAllSales());
+    public ResponseEntity<Page<Sales>> getAllSales(@PageableDefault(size = 10) Pageable pageable) {
+        return ResponseEntity.ok(salesService.getAllSales(pageable));
     }
 
     @GetMapping("/{id}")
@@ -30,6 +33,13 @@ public class SalesController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    // TODO: implement here your endpoints
+    @GetMapping("/brands/{id}")
+    public ResponseEntity<List<Sales>> getSalesByBrandId(@PathVariable Long id) {
+        return ResponseEntity.ok(salesService.getSalesByBrandId(id));
+    }
 
+    @GetMapping("/vehicles/{id}")
+    public ResponseEntity<List<Sales>> getSalesByVehicleId(@PathVariable Long id) {
+        return ResponseEntity.ok(salesService.getSalesByVehicleId(id));
+    }
 }

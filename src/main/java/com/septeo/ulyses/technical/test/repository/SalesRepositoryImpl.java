@@ -7,6 +7,11 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.NoResultException;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.Query;
+import jakarta.persistence.TypedQuery;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
@@ -24,10 +29,16 @@ public class SalesRepositoryImpl implements SalesRepository {
     private EntityManager entityManager;
 
     @Override
-    public List<Sales> findAll() {
-        String stringQuery = "SELECT s FROM Sales s";
-        Query query = entityManager.createQuery(stringQuery);
-        return query.getResultList();
+    public Page<Sales> findAll(Pageable pageable) {
+        String stringQuery = "SELECT s FROM Sales s ORDER BY s.id DESC"; // Most recent sales first
+        TypedQuery<Sales> query = entityManager.createQuery(stringQuery, Sales.class);
+        query.setFirstResult((int) pageable.getOffset());
+        query.setMaxResults(pageable.getPageSize());
+        List<Sales> results = query.getResultList();
+
+        String stringCountQuery = "SELECT COUNT(s) FROM Sales s";
+        Long total = (Long) entityManager.createQuery(stringCountQuery).getSingleResult();
+        return new PageImpl<>(results, pageable, total);
     }
 
     @Override
@@ -41,5 +52,23 @@ public class SalesRepositoryImpl implements SalesRepository {
         } catch (NoResultException e) {
             return Optional.empty();
         }
+    }
+
+    @Override
+    public List<Sales> findByBrandId(Long id) {
+        String stringQuery = "SELECT s FROM Sales s WHERE s.brand.id = :brandId";
+        TypedQuery<Sales> query = entityManager.createQuery(stringQuery, Sales.class);
+        query.setParameter("brandId", id);
+
+        return (List<Sales>) query.getResultList();
+    }
+
+    @Override
+    public List<Sales> findByVehicleId(Long id) {
+        String stringQuery = "SELECT s FROM Sales s WHERE s.vehicle.id = :vehicleId";
+        TypedQuery<Sales> query = entityManager.createQuery(stringQuery, Sales.class);
+        query.setParameter("vehicleId", id);
+
+        return (List<Sales>) query.getResultList();
     }
 }
