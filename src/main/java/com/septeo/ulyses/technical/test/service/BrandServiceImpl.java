@@ -2,6 +2,8 @@ package com.septeo.ulyses.technical.test.service;
 
 import com.septeo.ulyses.technical.test.entity.Brand;
 import com.septeo.ulyses.technical.test.repository.BrandRepository;
+import com.septeo.ulyses.technical.test.util.CustomCache;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,12 +22,15 @@ public class BrandServiceImpl implements BrandService {
     @Autowired
     private BrandRepository brandRepository;
 
+    @Autowired
+    public CustomCache<Long, Brand> brandCache;
+
     /**
      * {@inheritDoc}
      */
     @Override
     public List<Brand> getAllBrands() {
-        return brandRepository.findAll();
+        return brandCache.findAll();
     }
 
     /**
@@ -33,7 +38,7 @@ public class BrandServiceImpl implements BrandService {
      */
     @Override
     public Optional<Brand> getBrandById(Long id) {
-        return brandRepository.findById(id);
+        return Optional.ofNullable(brandCache.get(id));
     }
 
     /**
@@ -41,7 +46,7 @@ public class BrandServiceImpl implements BrandService {
      */
     @Override
     public Brand saveBrand(Brand brand) {
-        return brandRepository.save(brand);
+        return brandCache.refreshNowWith(() -> brandRepository.save(brand)); 
     }
 
     /**
@@ -49,6 +54,6 @@ public class BrandServiceImpl implements BrandService {
      */
     @Override
     public void deleteBrand(Long id) {
-        brandRepository.deleteById(id);
+        brandCache.evictWith(id, () -> brandRepository.deleteById(id));
     }
 }
