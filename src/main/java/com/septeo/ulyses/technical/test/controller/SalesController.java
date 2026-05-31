@@ -1,14 +1,14 @@
 package com.septeo.ulyses.technical.test.controller;
 
+import com.septeo.ulyses.technical.test.dto.VehicleSalesCount;
 import com.septeo.ulyses.technical.test.entity.Sales;
 import com.septeo.ulyses.technical.test.service.SalesService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -19,8 +19,9 @@ public class SalesController {
     private SalesService salesService;
 
     @GetMapping
-    public ResponseEntity<List<Sales>> getAllSales() {
-        return ResponseEntity.ok(salesService.getAllSales());
+    public ResponseEntity<List<Sales>> getAllSales(
+            @RequestParam(value = "page", defaultValue = "0") int page) {
+        return ResponseEntity.ok(salesService.getAllSales(page));
     }
 
     @GetMapping("/{id}")
@@ -30,6 +31,30 @@ public class SalesController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    // TODO: implement here your endpoints
+    @GetMapping("/brands/{brandId}")
+    public ResponseEntity<List<Sales>> getSalesByBrandId(@PathVariable Long brandId) {
+        return ResponseEntity.ok(salesService.getSalesByBrandId(brandId));
+    }
+
+    @GetMapping("/vehicles/{vehicleId}")
+    public ResponseEntity<List<Sales>> getSalesByVehicleId(@PathVariable Long vehicleId) {
+        return ResponseEntity.ok(salesService.getSalesByVehicleId(vehicleId));
+    }
+
+    /**
+     * Get the top 5 best-selling vehicles, optionally filtered by start and end dates.
+     *
+     * @param startDate the optional start date for filtering sales (in ISO format)
+     * @param endDate   the optional end date for filtering sales (in ISO format)
+     * @return a list of the top 5 best-selling vehicles
+     */
+    @GetMapping("/vehicles/bestSelling")
+    public ResponseEntity<List<VehicleSalesCount>> getBestSellingVehicles(
+            @RequestParam(value = "startDate", required = false)
+            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate,
+            @RequestParam(value = "endDate", required = false)
+            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate) {
+        return ResponseEntity.ok(salesService.getBestSellingVehicles(startDate, endDate));
+    }
 
 }
