@@ -1,5 +1,6 @@
 package com.septeo.ulyses.technical.test.service;
 
+import com.septeo.ulyses.technical.test.config.ExpiringCache;
 import com.septeo.ulyses.technical.test.entity.Brand;
 import com.septeo.ulyses.technical.test.repository.BrandRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,6 +18,12 @@ import java.util.Optional;
 @Transactional(readOnly = false)
 public class BrandServiceImpl implements BrandService {
 
+    private static final long CACHE_TTL = 10 * 60 * 1000; // 10 minutes in milliseconds
+    private static final String ALL_BRANDS_CACHE_KEY = "all_brands";
+
+    private final ExpiringCache<String, List<Brand>> allBrandsCache = new ExpiringCache<>(CACHE_TTL);
+    private final ExpiringCache<Long, Optional<Brand>> brandByIdCache = new ExpiringCache<>(CACHE_TTL);
+
     @Autowired
     private BrandRepository brandRepository;
 
@@ -25,7 +32,7 @@ public class BrandServiceImpl implements BrandService {
      */
     @Override
     public List<Brand> getAllBrands() {
-        return brandRepository.findAll();
+        return allBrandsCache.get(ALL_BRANDS_CACHE_KEY, brandRepository::findAll);
     }
 
     /**
@@ -33,7 +40,7 @@ public class BrandServiceImpl implements BrandService {
      */
     @Override
     public Optional<Brand> getBrandById(Long id) {
-        return brandRepository.findById(id);
+        return brandByIdCache.get(id, () -> brandRepository.findById(id));
     }
 
     /**
@@ -41,7 +48,12 @@ public class BrandServiceImpl implements BrandService {
      */
     @Override
     public Brand saveBrand(Brand brand) {
-        return brandRepository.save(brand);
+        Brand saved = brandRepository.save(brand);
+        allBrandsCache.invalidate(ALL_BRANDS_CACHE_KEY);
+        if (saved != null && saved.getId() != null) {
+            brandByIdCache.invalidate(saved.getId());
+        }
+        return saved;
     }
 
     /**
@@ -50,5 +62,7 @@ public class BrandServiceImpl implements BrandService {
     @Override
     public void deleteBrand(Long id) {
         brandRepository.deleteById(id);
+        allBrandsCache.invalidate(ALL_BRANDS_CACHE_KEY);
+        brandByIdCache.invalidate(id);
     }
 }
