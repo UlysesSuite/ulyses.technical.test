@@ -32,6 +32,13 @@ public class SalesRepositoryImpl implements SalesRepository {
     }
 
     @Override
+    public List<Sales> findAll() {
+        String stringQuery = "SELECT s FROM Sales s";
+        Query query = entityManager.createQuery(stringQuery);
+        return query.getResultList();
+    }
+
+    @Override
     public Optional<Sales> findById(Long id) {
         String stringQuery = "SELECT s FROM Sales s WHERE s.id = :id";
         Query query = entityManager.createQuery(stringQuery);

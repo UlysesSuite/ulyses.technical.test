@@ -1,5 +1,6 @@
 package com.septeo.ulyses.technical.test.controller;
 
+import com.septeo.ulyses.technical.test.dto.BestSellingVehicleDTO;
 import com.septeo.ulyses.technical.test.entity.Sales;
 import com.septeo.ulyses.technical.test.service.SalesService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -45,5 +47,13 @@ public class SalesController {
             @PathVariable Long vehicleId,
             @RequestParam(defaultValue = "0") int page) {
         return ResponseEntity.ok(salesService.getSalesByVehicle(vehicleId, page));
+    }
+
+    @GetMapping("/vehicles/bestSelling")
+    public ResponseEntity<List<BestSellingVehicleDTO>> bestSellingVehicles(
+            @RequestParam(required = false) LocalDate startDate,
+            @RequestParam(required = false) LocalDate endDate
+    ) {
+        return ResponseEntity.ok(salesService.getBestSellingVehicles(startDate, endDate));
     }
 }

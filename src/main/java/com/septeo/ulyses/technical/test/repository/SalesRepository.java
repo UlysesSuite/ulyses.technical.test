@@ -20,6 +20,13 @@ public interface SalesRepository {
     List<Sales> findAll(int page);
 
     /**
+     * Find all sales.
+     *
+     * @return a list of all sales
+     */
+    List<Sales> findAll();
+
+    /**
      * Find a sale by its ID.
      *
      * @param id the ID of the sale to find

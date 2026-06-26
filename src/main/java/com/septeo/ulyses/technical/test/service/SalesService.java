@@ -1,7 +1,9 @@
 package com.septeo.ulyses.technical.test.service;
 
+import com.septeo.ulyses.technical.test.dto.BestSellingVehicleDTO;
 import com.septeo.ulyses.technical.test.entity.Sales;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -43,4 +45,13 @@ public interface SalesService {
      * @return a list of all sales
      */
     List<Sales> getSalesByVehicle(Long vehicleId, int page);
+
+    /**
+     * Get top five best-selling vehicles
+     *
+     * @param startDate the date to start from
+     * @param endDate the end date of the period
+     * @return a list of top 5 selling vehicles.
+     */
+    List<BestSellingVehicleDTO> getBestSellingVehicles(LocalDate startDate, LocalDate endDate);
 }

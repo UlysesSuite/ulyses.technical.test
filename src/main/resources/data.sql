@@ -479,6 +479,9 @@ INSERT INTO sales (brand_id, vehicle_id, sale_date, price) VALUES (3, 9, '2025-0
 INSERT INTO sales (brand_id, vehicle_id, sale_date, price) VALUES (3, 9, '2025-01-02', 27650.80);
 INSERT INTO sales (brand_id, vehicle_id, sale_date, price) VALUES (3, 9, '2025-01-03', 26325.45);
 INSERT INTO sales (brand_id, vehicle_id, sale_date, price) VALUES (3, 9, '2025-01-04', 27875.30);
+INSERT INTO sales (brand_id, vehicle_id, sale_date, price) VALUES (3, 9, '2026-06-26', 50000.30);
+INSERT INTO sales (brand_id, vehicle_id, sale_date, price) VALUES (3, 9, '2026-06-26', 50000.30);
+INSERT INTO sales (brand_id, vehicle_id, sale_date, price) VALUES (3, 9, '2026-06-26', 50000.30);
 
 -- ROLES
 INSERT INTO roles (id, name) VALUES (1, 'ROLE_ADMIN');
