@@ -24,8 +24,8 @@ public class SalesServiceImpl implements SalesService {
      * {@inheritDoc}
      */
     @Override
-    public List<Sales> getAllSales() {
-        return salesRepository.findAll();
+    public List<Sales> getAllSales(int page) {
+        return salesRepository.findAll(page);
     }
 
     /**
@@ -34,6 +34,22 @@ public class SalesServiceImpl implements SalesService {
     @Override
     public Optional<Sales> getSalesById(Long id) {
         return salesRepository.findById(id);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public List<Sales> getSalesByBrand(Long brandId, int page) {
+        return salesRepository.findByBrand(brandId, page);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public List<Sales> getSalesByVehicle(Long vehicleId, int page) {
+        return salesRepository.findSalesByVehicle(vehicleId, page);
     }
 
 }
