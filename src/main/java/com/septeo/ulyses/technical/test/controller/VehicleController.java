@@ -6,6 +6,7 @@ import com.septeo.ulyses.technical.test.service.VehicleService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -31,6 +32,7 @@ public class VehicleController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     public ResponseEntity<Vehicle> createVehicle(@RequestBody Vehicle vehicle) {
         return brandService.getBrandById(vehicle.getBrand().getId())
@@ -42,6 +44,7 @@ public class VehicleController {
                 .orElse(ResponseEntity.badRequest().build());
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
     public ResponseEntity<Vehicle> updateVehicle(@PathVariable Long id, @RequestBody Vehicle vehicle) {
         if (!vehicleService.getVehicleById(id).isPresent()) {
@@ -57,6 +60,7 @@ public class VehicleController {
                 .orElse(ResponseEntity.badRequest().build());
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteVehicle(@PathVariable Long id) {
         if (!vehicleService.getVehicleById(id).isPresent()) {

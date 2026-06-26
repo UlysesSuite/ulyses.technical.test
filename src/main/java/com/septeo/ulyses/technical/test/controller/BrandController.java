@@ -5,6 +5,7 @@ import com.septeo.ulyses.technical.test.service.BrandService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -31,12 +32,14 @@ public class BrandController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     public ResponseEntity<Brand> createBrand(@RequestBody Brand brand) {
         Brand savedBrand = brandService.saveBrand(brand);
         return ResponseEntity.status(HttpStatus.CREATED).body(savedBrand);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
     public ResponseEntity<Brand> updateBrand(@PathVariable Long id, @RequestBody Brand brand) {
         return brandService.getBrandById(id)
@@ -47,6 +50,7 @@ public class BrandController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteBrand(@PathVariable Long id) {
         if (!brandService.getBrandById(id).isPresent()) {

@@ -479,3 +479,34 @@ INSERT INTO sales (brand_id, vehicle_id, sale_date, price) VALUES (3, 9, '2025-0
 INSERT INTO sales (brand_id, vehicle_id, sale_date, price) VALUES (3, 9, '2025-01-02', 27650.80);
 INSERT INTO sales (brand_id, vehicle_id, sale_date, price) VALUES (3, 9, '2025-01-03', 26325.45);
 INSERT INTO sales (brand_id, vehicle_id, sale_date, price) VALUES (3, 9, '2025-01-04', 27875.30);
+
+-- ROLES
+INSERT INTO roles (id, name) VALUES (1, 'ROLE_ADMIN');
+INSERT INTO roles (id, name) VALUES (2, 'ROLE_USER');
+
+-- USERS
+-- password = admin1
+-- password = user1
+INSERT INTO users (id, username, password)
+VALUES (
+    1,
+    'admin',
+    '$2a$10$JmkLKOadJ0pEbsVbaHD9JubmDycNmOwB1WRBwlp2sokAT3R6QOyty'
+);
+
+INSERT INTO users (id, username, password)
+VALUES (
+    2,
+    'user',
+    '$2a$10$dghaCvdujGg03TMGs.YuVu24x20FFGq7ylwJb5cFnZDP9uadfo3Q.'
+);
+
+-- USER ROLES
+INSERT INTO user_roles(user_id, role_id)
+VALUES (1, 1);
+
+INSERT INTO user_roles(user_id, role_id)
+VALUES (1, 2);
+
+INSERT INTO user_roles(user_id, role_id)
+VALUES (2, 2);
