@@ -75,7 +75,7 @@ pipeline {
                 script {
                     sh """
                         git config user.email "zelmadmohamed1994@gmail.com"
-                        git config user.name "zelmad"
+                        git config user.name "ZELMADM"
                         git add ${env.VERSION_FILE}
                         git commit -m "Release ${env.FINAL_VERSION}"
                         git tag -a v${env.FINAL_VERSION} -m "Release ${env.FINAL_VERSION}"
