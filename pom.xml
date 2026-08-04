@@ -10,7 +10,7 @@
 	</parent>
 	<groupId>com.septeo</groupId>
 	<artifactId>ulyses.technical.test</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
+	<version>${revision}</version>
 	<name>ulyses.technical.test</name>
 	<description>Ulyses Suite - Technical assessment test</description>
 	<url/>
