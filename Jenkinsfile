@@ -69,7 +69,7 @@ pipeline {
 
         stage('Tag Release') {
             when {
-                branch 'main'
+                branch 'feature/0US01-zelmad_ulyses_test'
             }
             steps {
                 script {
