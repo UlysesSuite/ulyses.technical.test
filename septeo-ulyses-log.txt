@@ -1,0 +1,4 @@
+[2026-06-26T19:15:21.643762100] POST /auth/login | Status: 200 | Time: 792 ms
+[2026-06-26T19:15:39.534257100] GET /api/sales/vehicles/bestSelling | Status: 200 | Time: 1013 ms
+[2026-06-26T19:15:46.859072400] GET /api/sales/vehicles/bestSelling | Status: 200 | Time: 90 ms
+[2026-06-26T19:29:42.199508800] GET /api/brands/1 | Status: 200 | Time: 720 ms
